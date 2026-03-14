@@ -1,0 +1,219 @@
+unit TelaContas;
+
+interface
+
+uses
+  Model.Conta,
+  Controller.Conta,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  Data.DB, Vcl.Grids, Vcl.DBGrids, Vcl.ExtCtrls, Vcl.StdCtrls,
+  Datasnap.DBClient, Generics.Collections;
+
+type
+  TfrmTelaContas = class(TForm, IContaView)
+    pnlBotoes: TPanel;
+    pnlContas: TPanel;
+    grdContas: TDBGrid;
+    btnAdicionar: TButton;
+    btnEditar: TButton;
+    btnExcluir: TButton;
+    // DataSet para exibir contas na grid
+    cdsContas: TClientDataSet;
+    dtsContas: TDataSource;
+    cdsContasId: TIntegerField;
+    cdsContasNome: TStringField;
+    cdsContasNumeroConta: TStringField;
+    cdsContasSaldoInicial: TFloatField;
+    cdsContasAtivo: TBooleanField;
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure btnAdicionarClick(Sender: TObject);
+    procedure btnEditarClick(Sender: TObject);
+    procedure btnExcluirClick(Sender: TObject);
+    procedure grdContasDblClick(Sender: TObject);
+  private
+    FController: TContaController;
+    FContas: TObjectList<TContaModel>;
+    function ContaSelecionada: TContaModel;
+    procedure AtualizarBotoes;
+  public
+    // Implementação da interface IContaView
+    procedure AtualizarListaContas(contas: TObject);
+  end;
+
+var
+  frmTelaContas: TfrmTelaContas;
+
+implementation
+
+{$R *.dfm}
+
+uses
+  Factory.Conta,
+  TelaCadastroConta;
+
+{ TfrmTelaContas }
+
+procedure TfrmTelaContas.FormCreate(Sender: TObject);
+begin
+  FController := TContaFactory.CriarController(Self);
+  FContas := nil;
+
+  // Cria o dataset de exibição
+  cdsContas.CreateDataSet;
+
+  // Vincula grid ao datasource
+  grdContas.DataSource := dtsContas;
+
+  AtualizarBotoes;
+end;
+
+procedure TfrmTelaContas.FormDestroy(Sender: TObject);
+begin
+  FController.Free;
+  if Assigned(FContas) then
+    FContas.Free;
+end;
+
+procedure TfrmTelaContas.FormShow(Sender: TObject);
+begin
+  FController.ObterContas;
+end;
+
+// -----------------------------------------------------------------------
+// Implementação da interface IContaView
+// -----------------------------------------------------------------------
+procedure TfrmTelaContas.AtualizarListaContas(contas: TObject);
+var
+  lista: TObjectList<TContaModel>;
+begin
+  lista := TObjectList<TContaModel>(contas);
+
+  // Libera lista anterior
+  if Assigned(FContas) then
+    FContas.Free;
+  FContas := lista;
+
+  // Preenche o dataset
+  cdsContas.EmptyDataSet;
+  for var conta in FContas do
+  begin
+    cdsContas.Append;
+    cdsContasId.AsInteger        := conta.Id;
+    cdsContasNome.AsString       := conta.Nome;
+    cdsContasNumeroConta.AsString := conta.NumeroConta;
+    cdsContasSaldoInicial.AsFloat := conta.SaldoInicial;
+    cdsContasAtivo.AsBoolean     := conta.Ativo;
+    cdsContas.Post;
+  end;
+
+  AtualizarBotoes;
+end;
+
+// -----------------------------------------------------------------------
+// Helpers
+// -----------------------------------------------------------------------
+function TfrmTelaContas.ContaSelecionada: TContaModel;
+begin
+  Result := nil;
+  if not Assigned(FContas) then Exit;
+  if cdsContas.IsEmpty then Exit;
+
+  var id := cdsContasId.AsInteger;
+  for var conta in FContas do
+    if conta.Id = id then
+      Exit(conta);
+end;
+
+procedure TfrmTelaContas.AtualizarBotoes;
+var
+  temSelecao: Boolean;
+begin
+  temSelecao := Assigned(ContaSelecionada);
+  btnEditar.Enabled  := temSelecao;
+  btnExcluir.Enabled := temSelecao;
+end;
+
+// -----------------------------------------------------------------------
+// Eventos dos botões
+// -----------------------------------------------------------------------
+procedure TfrmTelaContas.btnAdicionarClick(Sender: TObject);
+begin
+  var dlg := TfrmTelaCadastroConta.Create(Self);
+  try
+    dlg.PreencherParaNovo;
+    if dlg.ShowModal = mrOk then
+    begin
+      var conta := dlg.ObterConta;
+      try
+        FController.Salvar(conta);
+        FController.ObterContas;
+      except
+        on E: Exception do
+          ShowMessage(E.Message);
+      end;
+    end;
+  finally
+    dlg.Free;
+  end;
+end;
+
+procedure TfrmTelaContas.btnEditarClick(Sender: TObject);
+begin
+  var contaAtual := ContaSelecionada;
+  if not Assigned(contaAtual) then
+  begin
+    ShowMessage('Selecione uma conta para editar.');
+    Exit;
+  end;
+
+  var dlg := TfrmTelaCadastroConta.Create(Self);
+  try
+    dlg.PreencherParaEdicao(contaAtual);
+    if dlg.ShowModal = mrOk then
+    begin
+      var conta := dlg.ObterConta;
+      conta.Id := contaAtual.Id;
+      try
+        FController.Salvar(conta);
+        FController.ObterContas;
+      except
+        on E: Exception do
+          ShowMessage(E.Message);
+      end;
+    end;
+  finally
+    dlg.Free;
+  end;
+end;
+
+procedure TfrmTelaContas.btnExcluirClick(Sender: TObject);
+begin
+  var contaAtual := ContaSelecionada;
+  if not Assigned(contaAtual) then
+  begin
+    ShowMessage('Selecione uma conta para excluir.');
+    Exit;
+  end;
+
+  if MessageDlg('Deseja excluir a conta "' + contaAtual.Nome + '"?',
+    mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+  begin
+    try
+      FController.Excluir(contaAtual.Id);
+      FController.ObterContas;
+    except
+      on E: Exception do
+        ShowMessage(E.Message);
+    end;
+  end;
+end;
+
+procedure TfrmTelaContas.grdContasDblClick(Sender: TObject);
+begin
+  btnEditarClick(Sender);
+end;
+
+end.

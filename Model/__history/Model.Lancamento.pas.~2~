@@ -1,0 +1,20 @@
+unit Model.Lancamento;
+
+interface
+
+type
+  TLancamentoModel = class
+  private
+    FId: Integer;
+    FIdConta: Integer;
+    FTipo: String;
+    FDescricao: String;
+    FValor: Double;
+    FDataLancamento: TDateTime;
+  public
+
+  end;
+
+implementation
+
+end.

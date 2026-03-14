@@ -1,0 +1,35 @@
+unit TelaCadastroConta;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls;
+
+type
+  TfrmTelaCadastroConta = class(TForm)
+    pnlBotoes: TPanel;
+    btnCancelar: TButton;
+    btnOk: TButton;
+    pnlPrincipal: TPanel;
+    lblNome: TLabel;
+    lblNumero: TLabel;
+    edtNome: TEdit;
+    edtValor: TEdit;
+    lblSaldoInicial: TLabel;
+    edtSaldoInicial: TEdit;
+    chkContaAtiva: TCheckBox;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaCadastroConta: TfrmTelaCadastroConta;
+
+implementation
+
+{$R *.dfm}
+
+end.

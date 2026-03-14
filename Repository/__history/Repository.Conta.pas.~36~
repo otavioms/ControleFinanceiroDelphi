@@ -1,0 +1,148 @@
+unit Repository.Conta;
+
+interface
+
+uses
+  Model.Lancamento,
+  DataModulePrincipal,
+  Data.DB,
+  Generics.Collections,
+  Model.Conta,
+  System.Classes,
+  System.SysUtils;
+
+type
+  IContaRepository = interface
+    function ObterContas: TObjectList<TContaModel>;
+    procedure Salvar(conta: TContaModel);
+    procedure Excluir(id: Integer);
+  end;
+
+  TContaRepository = class(TInterfacedObject, IContaRepository)
+  private
+    function ObterLancamentos(IdConta: Integer): TObjectList<TLancamentoModel>;
+    procedure SalvarLancamento(IdConta: Integer; lancamento: TLancamentoModel);
+    procedure SalvarLancamentos(IdConta: Integer; lancamentos: TObjectList<TLancamentoModel>);
+  public
+    function ObterContas: TObjectList<TContaModel>;
+    procedure Salvar(conta: TContaModel);
+    procedure Excluir(id: Integer);
+  end;
+
+implementation
+
+{ TContaRepository }
+
+function TContaRepository.ObterContas: TObjectList<TContaModel>;
+begin
+  Result := TObjectList<TContaModel>.Create;
+
+  dtmPrincipal.fdTableConta.First;
+
+  while not dtmPrincipal.fdTableConta.Eof do
+  begin
+    var conta := TContaModel.Create;
+    conta.Id := dtmPrincipal.fdTableContaId.AsInteger;
+    conta.Nome := dtmPrincipal.fdTableContaNome.AsString;
+    conta.NumeroConta := dtmPrincipal.fdTableContaNumero_Conta.AsString;
+    conta.SaldoInicial := dtmPrincipal.fdTableContaSaldo_Inicial.AsFloat;
+    conta.Ativo := dtmPrincipal.fdTableContaAtivo.AsBoolean;
+    conta.CriadoEm := dtmPrincipal.fdTableContaCriado_Em.AsDateTime;
+
+    conta.Lancamentos := ObterLancamentos(conta.Id);
+
+    Result.Add(conta);
+
+    dtmPrincipal.fdTableConta.Next;
+  end;
+end;
+
+function TContaRepository.ObterLancamentos(IdConta: Integer): TObjectList<TLancamentoModel>;
+begin
+  Result := TObjectList<TLancamentoModel>.Create;
+
+  dtmPrincipal.fdTableLancamento.Filter := 'conta_id = ' + IntToStr(IdConta);
+  dtmPrincipal.fdTableLancamento.Filtered := True;
+
+  dtmPrincipal.fdTableLancamento.First;
+
+  while not dtmPrincipal.fdTableLancamento.Eof do
+  begin
+    var lancamento := TLancamentoModel.Create;
+
+    lancamento.Id := dtmPrincipal.fdTableLancamentoId.AsInteger;
+    lancamento.IdConta := dtmPrincipal.fdTableLancamentoConta_Id.AsInteger;
+    lancamento.Tipo := dtmPrincipal.fdTableLancamentoTipo.AsString;
+    lancamento.Descricao := dtmPrincipal.fdTableLancamentoDescricao.AsString;
+    lancamento.Valor := dtmPrincipal.fdTableLancamentoValor.AsFloat;
+    lancamento.DataLancamento := dtmPrincipal.fdTableLancamentoData_Lancamento.AsDateTime;
+    lancamento.CriadoEm := dtmPrincipal.fdTableLancamentoCriado_Em.AsDateTime;
+
+    Result.Add(lancamento);
+
+    dtmPrincipal.fdTableLancamento.Next;
+  end;
+
+  dtmPrincipal.fdTableLancamento.Filtered := False;
+end;
+
+procedure TContaRepository.Salvar(conta: TContaModel);
+begin
+  if dtmPrincipal.fdTableConta.Locate('id', conta.Id, []) then
+    dtmPrincipal.fdTableConta.Edit
+  else
+    dtmPrincipal.fdTableConta.Append;
+
+  dtmPrincipal.fdTableContaNome.AsString := conta.Nome;
+  dtmPrincipal.fdTableContaNumero_Conta.AsString := conta.NumeroConta;
+  dtmPrincipal.fdTableContaSaldo_Inicial.AsFloat := conta.SaldoInicial;
+  dtmPrincipal.fdTableContaAtivo.AsBoolean := conta.Ativo;
+  dtmPrincipal.fdTableContaCriado_Em.AsDateTime := conta.CriadoEm;
+  dtmPrincipal.fdTableConta.Post;
+
+  conta.Id := dtmPrincipal.fdTableContaId.AsInteger;
+
+  SalvarLancamentos(conta.Id, conta.Lancamentos);
+end;
+
+procedure TContaRepository.SalvarLancamento(IdConta: Integer; lancamento: TLancamentoModel);
+begin
+  dtmPrincipal.fdTableLancamento.Append;
+
+  if (lancamento.Id > 0) then
+    dtmPrincipal.fdTableLancamentoId.AsInteger := lancamento.Id;
+
+  dtmPrincipal.fdTableLancamentoConta_Id.AsInteger := IdConta;
+  dtmPrincipal.fdTableLancamentoTipo.AsString := lancamento.Tipo;
+  dtmPrincipal.fdTableLancamentoDescricao.AsString := lancamento.Descricao;
+  dtmPrincipal.fdTableLancamentoValor.AsFloat := lancamento.Valor;
+  dtmPrincipal.fdTableLancamentoData_Lancamento.AsDateTime := lancamento.DataLancamento;
+  dtmPrincipal.fdTableLancamentoCriado_Em.AsDateTime := lancamento.CriadoEm;
+  dtmPrincipal.fdTableLancamento.Post
+end;
+
+procedure TContaRepository.SalvarLancamentos(IdConta: Integer; lancamentos: TObjectList<TLancamentoModel>);
+begin
+  dtmPrincipal.fdTableLancamento.Filtered := False;
+
+  dtmPrincipal.fdTableLancamento.Filter := 'conta_id = ' + IntToStr(IdConta);
+  dtmPrincipal.fdTableLancamento.Filtered := True;
+
+  dtmPrincipal.fdTableLancamento.First;
+
+  while not dtmPrincipal.fdTableLancamento.Eof do
+    dtmPrincipal.fdTableLancamento.Delete;
+
+  dtmPrincipal.fdTableLancamento.Filtered := False;
+
+  for var lancamento in lancamentos do
+    SalvarLancamento(IdConta, lancamento);
+end;
+
+procedure TContaRepository.Excluir(id: Integer);
+begin
+  if dtmPrincipal.fdTableConta.Locate('id', id, []) then
+    dtmPrincipal.fdTableConta.Delete;
+end;
+
+end.

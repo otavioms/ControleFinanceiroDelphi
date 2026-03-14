@@ -1,0 +1,42 @@
+unit TelaPrincipalNova;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Data.DB,
+  Vcl.Grids, Vcl.DBGrids;
+
+type
+  TfrmTelaPrincipalNovo = class(TForm)
+    pnlBotoes: TPanel;
+    pnlPrincipal: TPanel;
+    btnAdicionarLancamento: TButton;
+    btnEditarLancamento: TButton;
+    btnExcluir: TButton;
+    btnContas: TButton;
+    pnlFiltros: TPanel;
+    DBGrid1: TDBGrid;
+    pnlValores: TPanel;
+    cbbConta: TComboBox;
+    lblReceitas: TLabel;
+    lblReceitasValor: TLabel;
+    lblDespesas: TLabel;
+    lblDespesasValor: TLabel;
+    lblSaldoValor: TLabel;
+    lblSaldo: TLabel;
+    lblConta: TLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipalNovo: TfrmTelaPrincipalNovo;
+
+implementation
+
+{$R *.dfm}
+
+end.

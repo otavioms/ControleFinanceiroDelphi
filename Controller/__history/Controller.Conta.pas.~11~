@@ -1,0 +1,51 @@
+unit Controller.Conta;
+
+interface
+
+uses
+  TelaPrincipal,
+  Model.Conta,
+  Service.Conta,
+  System.Classes,
+  System.SysUtils,
+  System.Threading,
+  Vcl.Dialogs;
+
+type
+  TContaController = class
+  private
+    FOwner: TfrmTelaPrincipal;
+    FService: IContaService;
+  public
+  constructor Create(owner: TfrmTelaPrincipal; service: IContaService);
+  procedure ObterContas;
+  procedure Salvar(conta: TContaModel);
+  procedure Excluir(id: Integer);
+  end;
+
+implementation
+
+{ TContaController }
+
+constructor TContaController.Create(owner: TfrmTelaPrincipal; service: IContaService);
+begin
+  FOwner := owner;
+  FService := service;
+end;
+
+procedure TContaController.ObterContas;
+begin
+
+end;
+
+procedure TContaController.Salvar(conta: TContaModel);
+begin
+
+end;
+
+procedure TContaController.Excluir(id: Integer);
+begin
+
+end;
+
+end.

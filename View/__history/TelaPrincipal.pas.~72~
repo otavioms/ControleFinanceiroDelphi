@@ -1,0 +1,328 @@
+unit TelaPrincipal;
+
+interface
+
+uses
+  Model.Conta,
+  Model.Lancamento,
+  TelaCadastroLancamento,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.StdCtrls, Vcl.Grids,
+  Vcl.DBGrids, Vcl.ComCtrls, Vcl.ExtCtrls, Datasnap.DBClient;
+
+type
+  TfrmTelaPrincipal = class(TForm)
+    pnlLateral: TPanel;
+    pnlPrincipal: TPanel;
+    pnlConta: TPanel;
+    pnlLancamentos: TPanel;
+    pnlFiltros: TPanel;
+    pnlContas: TPanel;
+    pnlContasBotoes: TPanel;
+    btnContaExcluir: TButton;
+    btnContaEditar: TButton;
+    btnContaAdicionar: TButton;
+    lstContas: TListView;
+    pnlLancamentosBotoes: TPanel;
+    grdLancamentos: TDBGrid;
+    btnLancamentoExcluir: TButton;
+    btnLancamentoEditar: TButton;
+    btnLancamentoAdicionar: TButton;
+    edtNomeConta: TEdit;
+    lblNomeConta: TLabel;
+    edtNumeroConta: TEdit;
+    lblNumeroConta: TLabel;
+    chkContaAtiva: TCheckBox;
+    btnOk: TButton;
+    btnCancelar: TButton;
+    edtSaldoInicial: TEdit;
+    lblSaldoInicial: TLabel;
+    cdsLancamentos: TClientDataSet;
+    dtsLancamentos: TDataSource;
+    cdsLancamentosId: TIntegerField;
+    cdsLancamentosIdConta: TIntegerField;
+    cdsLancamentosDescricao: TStringField;
+    cdsLancamentosTipo: TStringField;
+    cdsLancamentosDataLancamento: TDateTimeField;
+    cdsLancamentosValor: TFloatField;
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure btnContaAdicionarClick(Sender: TObject);
+    procedure btnOkClick(Sender: TObject);
+    procedure lstContasSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
+    procedure btnContaEditarClick(Sender: TObject);
+    procedure btnContaExcluirClick(Sender: TObject);
+    procedure btnLancamentoAdicionarClick(Sender: TObject);
+    procedure btnLancamentoEditarClick(Sender: TObject);
+    procedure btnLancamentoExcluirClick(Sender: TObject);
+  private
+    { Private declarations }
+    FId: Integer;
+    procedure LimparTelaConta;
+    procedure HabilitarDesabilitarTelaConta(Habilitar: Boolean);
+    procedure HabilitarDesabilitarBotesConta(Habilitar: Boolean);
+    procedure HabilitarDesabilitarBotoesLancamento();
+    procedure Salvar;
+    procedure PreencherTelaConta(conta: TContaModel);
+    procedure PreencherLancamentos(conta: TContaModel);
+    procedure SalvarLancamentos(conta: TContaModel);
+    function ObterLancamento(Tipo, Descricao: String; Valor: Double; DataLancamento: TDateTime): TLancamentoModel;
+    procedure AdicionarLancamento(lancamento: TLancamentoModel);
+    procedure EditarLancamento(lancamento: TLancamentoModel);
+    procedure ExcluirLancamento;
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipal: TfrmTelaPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+uses
+  Factory.Conta,
+  Controller.Conta;
+
+var
+  FController: TContaController;
+
+procedure TfrmTelaPrincipal.AdicionarLancamento(lancamento: TLancamentoModel);
+begin
+  cdsLancamentos.Append;
+  cdsLancamentosTipo.AsString := lancamento.Tipo;
+  cdsLancamentosDescricao.AsString := lancamento.Descricao;
+  cdsLancamentosValor.AsFloat := lancamento.Valor;
+  cdsLancamentosDataLancamento.AsDateTime := lancamento.DataLancamento;
+  cdsLancamentos.Post;
+end;
+
+procedure TfrmTelaPrincipal.btnContaAdicionarClick(Sender: TObject);
+begin
+  FId := 0;
+  LimparTelaConta;
+  HabilitarDesabilitarTelaConta(True);
+end;
+
+procedure TfrmTelaPrincipal.btnContaEditarClick(Sender: TObject);
+begin
+  HabilitarDesabilitarTelaConta(True);
+end;
+
+procedure TfrmTelaPrincipal.btnContaExcluirClick(Sender: TObject);
+begin
+  FController.Excluir(FId);
+  FController.ObterContas;
+end;
+
+procedure TfrmTelaPrincipal.btnLancamentoAdicionarClick(Sender: TObject);
+begin
+  frmTelaCadastroLancamento := TfrmTelaCadastroLancamento.Create(Self);
+  try
+    if (frmTelaCadastroLancamento.ShowModal = mrOk) then
+    begin
+      var lancamento := ObterLancamento(
+        frmTelaCadastroLancamento.cbbTipo.Text,
+        frmTelaCadastroLancamento.edtDescricao.Text,
+        StrToFLoat(frmTelaCadastroLancamento.edtValor.Text),
+        frmTelaCadastroLancamento.edtLancamentoData.DateTime);
+      AdicionarLancamento(lancamento);
+    end;
+  finally
+    frmTelaCadastroLancamento.Free;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.btnLancamentoEditarClick(Sender: TObject);
+begin
+  frmTelaCadastroLancamento := TfrmTelaCadastroLancamento.Create(Self);
+  try
+    frmTelaCadastroLancamento.cbbTipo.ItemIndex := frmTelaCadastroLancamento.cbbTipo.Items.IndexOf(cdsLancamentosTipo.AsString);
+
+    if (frmTelaCadastroLancamento.ShowModal = mrOk) then
+    begin
+      var lancamento := ObterLancamento(
+        frmTelaCadastroLancamento.cbbTipo.Text,
+        frmTelaCadastroLancamento.edtDescricao.Text,
+        StrToFLoat(frmTelaCadastroLancamento.edtValor.Text),
+        frmTelaCadastroLancamento.edtLancamentoData.DateTime);
+      EditarLancamento(lancamento);
+    end;
+  finally
+    frmTelaCadastroLancamento.Free;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.btnLancamentoExcluirClick(Sender: TObject);
+begin
+  ExcluirLancamento;
+end;
+
+procedure TfrmTelaPrincipal.btnOkClick(Sender: TObject);
+begin
+  Salvar;
+  lstContas.SetFocus;
+  HabilitarDesabilitarTelaConta(False);
+end;
+
+procedure TfrmTelaPrincipal.EditarLancamento(lancamento: TLancamentoModel);
+begin
+  if (not cdsLancamentos.IsEmpty) then
+  begin
+    cdsLancamentos.Edit;
+    cdsLancamentosTipo.AsString := lancamento.Tipo;
+    cdsLancamentosDescricao.AsString := lancamento.Descricao;
+    cdsLancamentosValor.AsFloat := lancamento.Valor;
+    cdsLancamentosDataLancamento.AsDateTime := lancamento.DataLancamento;
+    cdsLancamentos.Post;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.ExcluirLancamento;
+begin
+  if (not cdsLancamentos.IsEmpty) then
+    cdsLancamentos.Delete;
+end;
+
+procedure TfrmTelaPrincipal.FormCreate(Sender: TObject);
+begin
+  FController := TContaFactory.CriarController(Self);
+  cdsLancamentos.CreateDataSet;
+end;
+
+procedure TfrmTelaPrincipal.FormDestroy(Sender: TObject);
+begin
+  FController.Free;
+end;
+
+procedure TfrmTelaPrincipal.FormShow(Sender: TObject);
+begin
+  FController.ObterContas;
+end;
+
+procedure TfrmTelaPrincipal.HabilitarDesabilitarBotesConta(Habilitar: Boolean);
+begin
+  btnContaEditar.Enabled := Habilitar;
+  btnContaExcluir.Enabled := Habilitar;
+end;
+
+procedure TfrmTelaPrincipal.HabilitarDesabilitarBotoesLancamento;
+begin
+  btnLancamentoAdicionar.Enabled := btnOk.Enabled;
+  btnLancamentoEditar.Enabled := btnOk.Enabled and (not cdsLancamentos.IsEmpty);
+  btnLancamentoExcluir.Enabled := btnOk.Enabled and (not cdsLancamentos.IsEmpty);
+end;
+
+procedure TfrmTelaPrincipal.HabilitarDesabilitarTelaConta(Habilitar: Boolean);
+begin
+  edtNomeConta.Enabled := Habilitar;
+  edtNumeroConta.Enabled := Habilitar;
+  edtSaldoInicial.Enabled := Habilitar;
+  chkContaAtiva.Enabled := Habilitar;
+  btnOk.Enabled := Habilitar;
+  btnCancelar.Enabled := Habilitar;
+  HabilitarDesabilitarBotoesLancamento();
+end;
+
+procedure TfrmTelaPrincipal.LimparTelaConta;
+begin
+  edtNomeConta.Clear;
+  edtNumeroConta.Clear;
+  edtSaldoInicial.Clear;
+  chkContaAtiva.Checked := True;
+end;
+
+procedure TfrmTelaPrincipal.Salvar;
+begin
+  var conta := TContaModel.Create;
+  conta.Id := FId;
+  conta.Nome := edtNomeConta.Text;
+  conta.NumeroConta := edtNumeroConta.Text;
+  conta.SaldoInicial := StrToFloat(edtSaldoInicial.Text);
+  conta.Ativo := chkContaAtiva.Checked;
+
+  try
+    FController.Salvar(conta);
+    FController.ObterContas;
+  except
+    on E: Exception do
+    begin
+      ShowMessage(E.Message);
+      Abort;
+    end;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.SalvarLancamentos(conta: TContaModel);
+begin
+  cdsLancamentos.First;
+
+  while not cdsLancamentos.Eof do
+  begin
+    var lancamento := ObterLancamento(
+      cdslancamentosTipo.AsString,
+      cdsLancamentosDescricao.AsString,
+      cdsLancamentosValor.AsFloat,
+      cdsLancamentosDataLancamento.AsDateTime);
+    lancamento.Id := cdsLancamentosId.AsInteger;
+    lancamento.IdConta := cdsLancamentosIdConta.AsInteger;
+
+    Conta.Lancamentos.Add(lancamento);
+
+    cdsLancamentos.Next;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.lstContasSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
+begin
+  var itemValido := Assigned(Item.Data);
+
+  HabilitarDesabilitarBotesConta(itemValido);
+
+  if (not itemValido) then
+    Exit;
+
+  var conta := TContaModel(item.Data);
+  PreencherTelaConta(conta);
+end;
+
+function TfrmTelaPrincipal.ObterLancamento(Tipo, Descricao: String; Valor: Double; DataLancamento: TDateTime): TLancamentoModel;
+begin
+  var lancamento := TLancamentoModel.Create;
+  lancamento.Tipo := Tipo;
+  lancamento.Descricao := Descricao;
+  lancamento.Valor := Valor;
+  lancamento.DataLancamento := DataLancamento;
+
+  Result := lancamento;
+end;
+
+procedure TfrmTelaPrincipal.PreencherLancamentos(conta: TContaModel);
+begin
+  cdsLancamentos.EmptyDataSet;
+
+  for var lancamento in conta.Lancamentos do
+  begin
+    cdsLancamentos.Append;
+    cdsLancamentosId.AsInteger := lancamento.Id;
+    cdsLancamentosIdConta.AsInteger := lancamento.IdConta;
+    cdsLancamentosTipo.AsString := lancamento.Tipo;
+    cdsLancamentosDescricao.AsString := lancamento.Descricao;
+    cdsLancamentosValor.AsFloat := lancamento.Valor;
+    cdsLancamentosDataLancamento.AsDateTime := lancamento.DataLancamento;
+    cdsLancamentos.Post;
+  end;
+end;
+
+procedure TfrmTelaPrincipal.PreencherTelaConta(conta: TContaModel);
+begin
+  FId := conta.Id;
+  edtNomeConta.Text := conta.Nome;
+  edtNumeroConta.Text := conta.NumeroConta;
+  edtSaldoInicial.Text := FloatToStr(conta.SaldoInicial);
+  chkContaAtiva.Checked := conta.Ativo;
+end;
+
+end.

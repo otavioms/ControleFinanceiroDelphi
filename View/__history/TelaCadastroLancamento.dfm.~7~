@@ -1,0 +1,114 @@
+object frmTelaCadastroLancamento: TfrmTelaCadastroLancamento
+  Left = 0
+  Top = 0
+  Caption = 'Cadastro de lan'#231'amento'
+  ClientHeight = 376
+  ClientWidth = 457
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object pnlBotoes: TPanel
+    Left = 0
+    Top = 311
+    Width = 457
+    Height = 65
+    Align = alBottom
+    TabOrder = 0
+    DesignSize = (
+      457
+      65)
+    object btnCancelar: TButton
+      Left = 239
+      Top = 24
+      Width = 90
+      Height = 25
+      Anchors = [akRight, akBottom]
+      Caption = 'Cancelar'
+      ModalResult = 2
+      TabOrder = 0
+    end
+    object btnOk: TButton
+      Left = 335
+      Top = 24
+      Width = 90
+      Height = 25
+      Anchors = [akRight, akBottom]
+      Caption = 'OK'
+      ModalResult = 1
+      TabOrder = 1
+    end
+  end
+  object pnlPrincipal: TPanel
+    Left = 0
+    Top = 0
+    Width = 457
+    Height = 311
+    Align = alClient
+    TabOrder = 1
+    object lblTipo: TLabel
+      Left = 24
+      Top = 78
+      Width = 27
+      Height = 15
+      Caption = 'Tipo:'
+    end
+    object lblDescricao: TLabel
+      Left = 24
+      Top = 134
+      Width = 54
+      Height = 15
+      Caption = 'Descri'#231#227'o:'
+    end
+    object lblValor: TLabel
+      Left = 24
+      Top = 188
+      Width = 29
+      Height = 15
+      Caption = 'Valor:'
+    end
+    object lblData: TLabel
+      Left = 24
+      Top = 240
+      Width = 109
+      Height = 15
+      Caption = 'Data de lan'#231'amento:'
+    end
+    object edtDescricao: TEdit
+      Left = 24
+      Top = 155
+      Width = 121
+      Height = 23
+      TabOrder = 0
+    end
+    object edtValor: TEdit
+      Left = 24
+      Top = 209
+      Width = 121
+      Height = 23
+      TabOrder = 1
+    end
+    object cbbTipo: TComboBox
+      Left = 24
+      Top = 99
+      Width = 145
+      Height = 23
+      TabOrder = 2
+      Items.Strings = (
+        'receita'
+        'despesa')
+    end
+    object edtLancamentoData: TDateTimePicker
+      Left = 24
+      Top = 261
+      Width = 186
+      Height = 23
+      Date = 46093.000000000000000000
+      Time = 0.765164675925916500
+      TabOrder = 3
+    end
+  end
+end

@@ -1,0 +1,21 @@
+unit Factory.Conta;
+
+interface
+
+uses
+  Controller.Conta,
+  Service.Conta,
+  Repository.Conta,
+  TelaPrincipal;
+
+type
+  TContaFactory = class
+  public
+    class function CriarController(owner: TfrmTelaPrincipal): TContaController;
+    class function CriarService: IContaService;
+    class function CriarRepository: IContaRepository;
+  end;
+
+implementation
+
+end.

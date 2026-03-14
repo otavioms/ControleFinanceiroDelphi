@@ -1,0 +1,38 @@
+unit TelaCadastroLancamento;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls;
+
+type
+  TfrmTelaCadastroLancamento = class(TForm)
+    pnlBotoes: TPanel;
+    pnlPrincipal: TPanel;
+    btnCancelar: TButton;
+    btnOk: TButton;
+    lblTipo: TLabel;
+    edtDescricao: TEdit;
+    lblDescricao: TLabel;
+    edtValor: TEdit;
+    lblValor: TLabel;
+    cbbTipo: TComboBox;
+    lblConta: TLabel;
+    cbbConta: TComboBox;
+    lblData: TLabel;
+    edtLancamentoData: TDateTimePicker;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaCadastroLancamento: TfrmTelaCadastroLancamento;
+
+implementation
+
+{$R *.dfm}
+
+end.

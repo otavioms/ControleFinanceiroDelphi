@@ -1,0 +1,68 @@
+unit TelaPrincipalNova;
+
+interface
+
+uses
+  Model.Conta,
+  Model.Lancamento,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Data.DB,
+  Vcl.Grids, Vcl.DBGrids, Datasnap.DBClient;
+
+type
+  TfrmTelaPrincipalNovo = class(TForm)
+    pnlBotoes: TPanel;
+    pnlPrincipal: TPanel;
+    btnAdicionarLancamento: TButton;
+    btnEditarLancamento: TButton;
+    btnExcluir: TButton;
+    btnContas: TButton;
+    pnlFiltros: TPanel;
+    grdLancamentos: TDBGrid;
+    pnlValores: TPanel;
+    cbbConta: TComboBox;
+    lblReceitas: TLabel;
+    lblReceitasValor: TLabel;
+    lblDespesas: TLabel;
+    lblDespesasValor: TLabel;
+    lblSaldoValor: TLabel;
+    lblSaldo: TLabel;
+    lblConta: TLabel;
+    dtsLancamentos: TDataSource;
+    cdsLancamentos: TClientDataSet;
+    cdsLancamentosId: TIntegerField;
+    cdsLancamentosIdConta: TIntegerField;
+    cdsLancamentosDescricao: TStringField;
+    cdsLancamentosTipo: TStringField;
+    cdsLancamentosDataLancamento: TDateTimeField;
+    cdsLancamentosValor: TFloatField;
+    cdsLancamentosCriadoEm: TDateField;
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipalNovo: TfrmTelaPrincipalNovo;
+
+implementation
+
+{$R *.dfm}
+
+uses
+  Factory.Conta,
+  Service.Conta,
+  TelaCadastroLancamento,
+  TelaCadastroConta;
+
+
+procedure TfrmTelaPrincipalNovo.FormCreate(Sender: TObject);
+begin
+  FConta:= nil;
+  cdsLancamentos.CreateDataSet;
+
+end;
+
+end.

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/03/11 21:28:00.000.630,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 21:30:32.000.214,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\View\TelaPrincipal.dfm=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2026/03/11 21:30:32.000.214,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\View\TelaPrincipal.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 21:30:53.000.084,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\ControleFinanceiro.dproj=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2026/03/11 21:41:55.000.955,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 21:42:06.000.129,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 21:42:23.000.975,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\DataModule\DataModulePrincipal.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 21:42:23.000.975,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\DataModule\DataModulePrincipal.dfm=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2026/03/11 22:09:38.000.096,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:09:50.000.312,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Model\Model.Conta.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:13:49.000.285,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:14:05.000.198,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Repository\Repository.Conta.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:33:39.000.885,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:33:53.000.676,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Service\Service.Conta.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:44:58.000.422,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:45:18.000.452,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Controller\Controller.Conta.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:56:11.000.257,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/11 22:56:30.000.924,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Factory\Factory.Conta.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/12 18:14:07.000.858,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/12 18:14:26.000.562,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\View\TelaCadastroLancamento.dfm=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2026/03/12 18:14:26.000.562,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\View\TelaCadastroLancamento.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/12 18:30:23.000.369,=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/12 18:30:35.000.370,C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Model\Model.Lancamento.pas=C:\Users\otavi\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/13 19:34:33.000.365,=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit1.pas</Transaction>
+    <Transaction>2026/03/13 19:34:43.000.587,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit1.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\Teste.pas</Transaction>
+    <Transaction>2026/03/13 19:34:43.000.587,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit1.dfm=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\Teste.dfm</Transaction>
+    <Transaction>2026/03/13 20:01:42.000.803,=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit2.pas</Transaction>
+    <Transaction>2026/03/13 20:01:55.000.109,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit2.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaCadastroConta.pas</Transaction>
+    <Transaction>2026/03/13 20:01:55.000.109,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit2.dfm=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaCadastroConta.dfm</Transaction>
+    <Transaction>2026/03/13 20:10:14.000.590,=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit3.pas</Transaction>
+    <Transaction>2026/03/13 20:10:44.000.179,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit3.dfm=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaContas.dfm</Transaction>
+    <Transaction>2026/03/13 20:10:44.000.179,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Unit3.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaContas.pas</Transaction>
+    <Transaction>2026/03/13 20:20:35.000.671,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\Teste.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaPrincipalNova.pas</Transaction>
+    <Transaction>2026/03/13 20:20:35.000.671,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\Teste.dfm=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\View\TelaPrincipalNova.dfm</Transaction>
+    <Transaction>2026/03/14 17:48:18.000.794,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Factory\Factory.Conta.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Factory\Factory.Aplicacao.pas</Transaction>
+    <Transaction>2026/03/14 17:48:49.000.169,C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Factory\Factory.Aplicacao.pas=C:\Users\otavi\Documents\CursoDelphi\ProjetoFinal\ControleFinanceiroDelphi\Factory\Factory.Conta.pas</Transaction>
+  </Transactions>
+</BorlandProject>

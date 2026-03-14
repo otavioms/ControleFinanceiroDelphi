@@ -1,0 +1,81 @@
+unit Controller.Conta;
+
+interface
+
+uses
+  TelaPrincipal,
+  Model.Conta,
+  Service.Conta,
+  System.Classes,
+  System.SysUtils,
+  System.Threading,
+  Vcl.Dialogs;
+
+type
+  IContaView = interface
+    ['{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}']
+    procedure AtualizarListaContas(contas: TObject);
+  end;
+
+type
+  TContaController = class
+  private
+    FView: IContaView;
+    FService: IContaService;
+  public
+  constructor Create(owner: TfrmTelaPrincipal; service: IContaService);
+  procedure ObterContas;
+  procedure Salvar(conta: TContaModel);
+  procedure Excluir(id: Integer);
+  end;
+
+implementation
+
+{ TContaController }
+
+constructor TContaController.Create(owner: TfrmTelaPrincipal; service: IContaService);
+begin
+  FOwner := owner;
+  FService := service;
+end;
+
+procedure TContaController.ObterContas;
+begin
+  TTask.Run(
+    procedure
+    begin
+      try
+        var contas := FService.ObterContas;
+        TThread.Synchronize(nil,
+          procedure
+          begin
+            FOwner.lstContas.Clear;
+            for var conta in contas do
+            begin
+              FOwner.lstContas.AddItem(conta.Nome, conta);
+            end;
+          end
+        );
+      except
+        on E: Exception do
+          TThread.Synchronize(nil,
+            procedure
+            begin
+              ShowMessage('Erro: ' + E.Message);
+            end
+          );
+      end;
+    end);
+end;
+
+procedure TContaController.Salvar(conta: TContaModel);
+begin
+  FService.Salvar(conta);
+end;
+
+procedure TContaController.Excluir(id: Integer);
+begin
+  FService.Excluir(id);
+end;
+
+end.

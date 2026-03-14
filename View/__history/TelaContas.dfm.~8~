@@ -1,0 +1,111 @@
+object frmTelaContas: TfrmTelaContas
+  Left = 0
+  Top = 0
+  BorderStyle = bsDialog
+  Caption = 'Contas'
+  ClientHeight = 441
+  ClientWidth = 570
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 15
+  object pnlBotoes: TPanel
+    Left = 0
+    Top = 0
+    Width = 570
+    Height = 57
+    Align = alTop
+    TabOrder = 0
+    ExplicitWidth = 624
+    object btnAdicionar: TButton
+      Left = 8
+      Top = 17
+      Width = 75
+      Height = 25
+      Caption = 'Adicionar'
+      TabOrder = 0
+      OnClick = btnAdicionarClick
+    end
+    object btnEditar: TButton
+      Left = 89
+      Top = 17
+      Width = 75
+      Height = 25
+      Caption = 'Editar'
+      Enabled = False
+      TabOrder = 1
+      OnClick = btnEditarClick
+    end
+    object btnExcluir: TButton
+      Left = 170
+      Top = 17
+      Width = 75
+      Height = 25
+      Caption = 'Excluir'
+      Enabled = False
+      TabOrder = 2
+      OnClick = btnExcluirClick
+    end
+  end
+  object pnlContas: TPanel
+    Left = 0
+    Top = 57
+    Width = 570
+    Height = 384
+    Align = alClient
+    TabOrder = 1
+    ExplicitWidth = 624
+    object grdContas: TDBGrid
+      Left = 1
+      Top = 1
+      Width = 568
+      Height = 382
+      Align = alClient
+      DataSource = dtsContas
+      ReadOnly = True
+      TabOrder = 0
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -12
+      TitleFont.Name = 'Segoe UI'
+      TitleFont.Style = []
+      OnCellClick = grdContasCellClick
+    end
+  end
+  object cdsContas: TClientDataSet
+    Aggregates = <>
+    Params = <>
+    Left = 200
+    Top = 208
+    object cdsContasId: TIntegerField
+      FieldName = 'Id'
+    end
+    object cdsContasNome: TStringField
+      FieldName = 'Nome'
+    end
+    object cdsContasNumeroConta: TStringField
+      FieldName = 'NumeroConta'
+    end
+    object cdsContasSaldoInicial: TFloatField
+      FieldName = 'SaldoInicial'
+    end
+    object cdsContasAtivo: TBooleanField
+      FieldName = 'Ativo'
+    end
+    object cdsContasCriadoEm: TDateTimeField
+      FieldName = 'CriadoEm'
+    end
+  end
+  object dtsContas: TDataSource
+    DataSet = cdsContas
+    Left = 112
+    Top = 208
+  end
+end

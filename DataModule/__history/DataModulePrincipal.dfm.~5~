@@ -1,0 +1,68 @@
+object dtmPrincipal: TdtmPrincipal
+  Height = 480
+  Width = 640
+  object fdConnection: TFDConnection
+    Params.Strings = (
+      'Database=controle_financeiro'
+      'User_Name=postgres'
+      'Password=#abc123#'
+      'Server=localhost'
+      'DriverID=pG')
+    Connected = True
+    Left = 56
+    Top = 56
+  end
+  object fdDriverLink: TFDPhysPgDriverLink
+    VendorLib = 'C:\Program Files (x86)\PostgreSQL\psqlODBC\bin\libpq.dll'
+    Left = 176
+    Top = 56
+  end
+  object fdTableConta: TFDTable
+    Active = True
+    IndexFieldNames = 'id'
+    Connection = fdConnection
+    ResourceOptions.AssignedValues = [rvEscapeExpand]
+    TableName = 'conta'
+    Left = 56
+    Top = 136
+    object fdTableContaid: TIntegerField
+      FieldName = 'id'
+      Origin = 'id'
+    end
+    object fdTableContanome: TWideStringField
+      FieldName = 'nome'
+      Origin = 'nome'
+      Size = 200
+    end
+    object fdTableContanumero_conta: TWideStringField
+      FieldName = 'numero_conta'
+      Origin = 'numero_conta'
+      Size = 30
+    end
+    object fdTableContasaldo_inicial: TBCDField
+      FieldName = 'saldo_inicial'
+      Origin = 'saldo_inicial'
+      Precision = 15
+      Size = 2
+    end
+    object fdTableContaativo: TBooleanField
+      FieldName = 'ativo'
+      Origin = 'ativo'
+    end
+    object fdTableContacriado_em: TSQLTimeStampField
+      FieldName = 'criado_em'
+      Origin = 'criado_em'
+      ProviderFlags = [pfInUpdate]
+    end
+  end
+  object fdTableLancamento: TFDTable
+    Connection = fdConnection
+    Left = 176
+    Top = 136
+  end
+  object dtsConta: TDataSource
+    DataSet = fdTableConta
+    Left = 56
+    Top = 224
+  end
+end

@@ -1,0 +1,30 @@
+program ControleFinanceiro;
+
+uses
+  Vcl.Forms,
+  TelaPrincipal in 'View\TelaPrincipal.pas' {frmTelaPrincipal},
+  DataModulePrincipal in 'DataModule\DataModulePrincipal.pas' {dtmPrincipal: TDataModule},
+  Model.Conta in 'Model\Model.Conta.pas',
+  Repository.Conta in 'Repository\Repository.Conta.pas',
+  Service.Conta in 'Service\Service.Conta.pas',
+  Controller.Conta in 'Controller\Controller.Conta.pas',
+  Factory.Conta in 'Factory\Factory.Conta.pas',
+  TelaCadastroLancamento in 'View\TelaCadastroLancamento.pas' {frmTelaCadastroLancamento},
+  Model.Lancamento in 'Model\Model.Lancamento.pas',
+  Teste in 'View\Teste.pas' {Form1},
+  TelaCadastroConta in 'View\TelaCadastroConta.pas' {Form2},
+  TelaContas in 'View\TelaContas.pas' {Form3};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TfrmTelaPrincipal, frmTelaPrincipal);
+  Application.CreateForm(TdtmPrincipal, dtmPrincipal);
+  Application.CreateForm(TfrmTelaCadastroLancamento, frmTelaCadastroLancamento);
+  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TForm2, Form2);
+  Application.CreateForm(TForm3, Form3);
+  Application.Run;
+end.

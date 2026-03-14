@@ -1,0 +1,63 @@
+unit Service.Conta;
+
+interface
+
+uses
+  System.SysUtils,
+  Generics.Collections,
+  Model.Conta,
+  Repository.Conta;
+
+type
+  IContaService = interface
+      function ObterTarefas: TObjectList<TContaModel>;
+      procedure Salvar(conta: TContaModel);
+      procedure Excluir(id: Integer);
+  end;
+
+  TContaService = class(TInterfacedObject, IContaService)
+  private
+    FRepository: IContaRepository;
+    procedure Validar(conta: TContaModel);
+  public
+    constructor Create(repository: IContaRepository);
+    function ObterTarefas: TObjectList<TContaModel>;
+    procedure Salvar(conta: TContaModel);
+    procedure Excluir(id: Integer);
+  end;
+
+implementation
+
+{ TContaService }
+
+constructor TContaService.Create(repository: IContaRepository);
+begin
+  FRepository := repository;
+end;
+
+function TContaService.ObterTarefas: TObjectList<TContaModel>;
+begin
+  Result := FRepository.ObterContas;
+end;
+
+procedure TContaService.Salvar(conta: TContaModel);
+begin
+  Validar(conta);
+
+  FRepository.Salvar(conta);
+end;
+
+procedure TContaService.Validar(conta: TContaModel);
+begin
+  if (conta.Nome = '') then
+    raise Exception.Create('Nome da conta não informado.');
+  if (conta.NumeroConta = '') then
+    raise Exception.Create('Numero da conta não informado.');
+end;
+
+procedure TContaService.Excluir(id: Integer);
+begin
+  FRepository.Excluir(id);
+end;
+
+end.

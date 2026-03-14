@@ -1,0 +1,35 @@
+unit TelaContas;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Vcl.ExtCtrls, Vcl.StdCtrls, Datasnap.DBClient;
+
+type
+  TfrmTelaContas = class(TForm)
+    pnlBotoes: TPanel;
+    pnlContas: TPanel;
+    grdContas: TDBGrid;
+    btnAdicionar: TButton;
+    btnEditar: TButton;
+    btnExcluir: TButton;
+    cdsContas: TClientDataSet;
+    dtsContas: TDataSource;
+    cdsContasid: TIntegerField;
+    cdsContasNome: TStringField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaContas: TfrmTelaContas;
+
+implementation
+
+{$R *.dfm}
+
+end.

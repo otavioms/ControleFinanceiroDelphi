@@ -1,0 +1,35 @@
+object dtmPrincipal: TdtmPrincipal
+  Height = 480
+  Width = 640
+  object fdConnection: TFDConnection
+    Params.Strings = (
+      'Database=controle_financeiro'
+      'User_Name=postgres'
+      'Password=#abc123#'
+      'Server=localhost'
+      'DriverID=pG')
+    Connected = True
+    Left = 56
+    Top = 56
+  end
+  object fdDriverLink: TFDPhysPgDriverLink
+    VendorLib = 'C:\Program Files (x86)\PostgreSQL\psqlODBC\bin\libpq.dll'
+    Left = 176
+    Top = 56
+  end
+  object fdTableConta: TFDTable
+    Connection = fdConnection
+    Left = 56
+    Top = 136
+  end
+  object fdTableLancamento: TFDTable
+    Connection = fdConnection
+    Left = 176
+    Top = 136
+  end
+  object dtsConta: TDataSource
+    DataSet = fdTableConta
+    Left = 56
+    Top = 224
+  end
+end
